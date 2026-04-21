@@ -1,0 +1,9 @@
+{
+  "name": "中草药图鉴 App",
+  "short_name": "中草药图鉴",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#eff6f3",
+  "theme_color": "#0f766e",
+  "icons": []
+}

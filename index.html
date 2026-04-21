@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>中草药图鉴 App</title>
+  <meta name="description" content="更像 App 的中草药图鉴，支持搜索、分类、收藏、最近查看和详情页。">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header glass">
+      <div class="header-row">
+        <div>
+          <div class="mini-label">中草药图鉴</div>
+          <h1 id="pageTitle">首页</h1>
+        </div>
+        <div class="header-actions">
+          <button id="themeToggle" class="circle-btn" type="button" aria-label="切换主题">🌙</button>
+        </div>
+      </div>
+      <div id="headerSearchWrap" class="search-wrap">
+        <label class="search-box">
+          <span>🔎</span>
+          <input id="searchInput" type="search" placeholder="搜索药材名或分类" autocomplete="off">
+          <button id="clearSearch" type="button" class="ghost-mini" aria-label="清空">×</button>
+        </label>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section id="view-home" class="view active">
+        <section class="hero-card glass">
+          <div>
+            <span class="badge">手机优先</span>
+            <h2>像 App 一样查中草药</h2>
+            <p>支持分类浏览、药材检索、收藏和最近查看。点开药材就是单独详情页。</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box"><strong id="statCount">--</strong><span>药材</span></div>
+            <div class="stat-box"><strong id="statCat">--</strong><span>分类</span></div>
+            <div class="stat-box"><strong id="statFav">0</strong><span>收藏</span></div>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-head">
+            <h3>快速入口</h3>
+            <button class="text-btn" data-switch="categories" type="button">看全部分类</button>
+          </div>
+          <div id="quickCategories" class="quick-grid"></div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-head">
+            <h3>最近查看</h3>
+            <button id="clearRecent" class="text-btn" type="button">清空</button>
+          </div>
+          <div id="recentList" class="h-scroll cards-row empty-inline">还没有浏览记录</div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-head">
+            <h3>收藏药材</h3>
+            <button class="text-btn" data-switch="favorites" type="button">查看全部</button>
+          </div>
+          <div id="favoritePreview" class="h-scroll cards-row empty-inline">还没有收藏</div>
+        </section>
+      </section>
+
+      <section id="view-categories" class="view">
+        <section class="section-block top-pad">
+          <div class="section-head">
+            <h3>按分类浏览</h3>
+            <span class="muted" id="categoryHint">点分类进入药材列表</span>
+          </div>
+          <div id="categoryList" class="category-list"></div>
+        </section>
+      </section>
+
+      <section id="view-search" class="view">
+        <section class="section-block top-pad">
+          <div class="section-head">
+            <h3 id="searchSummary">全部药材</h3>
+            <span class="muted" id="searchCount">0 条</span>
+          </div>
+          <div id="activeFilters" class="filter-pills"></div>
+          <div id="searchGrid" class="result-grid"></div>
+          <div id="searchEmpty" class="empty-box hidden">没有找到对应药材</div>
+        </section>
+      </section>
+
+      <section id="view-favorites" class="view">
+        <section class="section-block top-pad">
+          <div class="section-head">
+            <h3>我的收藏</h3>
+            <button id="clearFavorites" class="text-btn" type="button">清空</button>
+          </div>
+          <div id="favoritesGrid" class="result-grid"></div>
+          <div id="favoritesEmpty" class="empty-box hidden">还没有收藏药材</div>
+        </section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav glass" aria-label="底部导航">
+      <button class="tab-btn active" data-view="home" type="button"><span>🏠</span><em>首页</em></button>
+      <button class="tab-btn" data-view="categories" type="button"><span>🗂️</span><em>分类</em></button>
+      <button class="tab-btn" data-view="search" type="button"><span>🔎</span><em>搜索</em></button>
+      <button class="tab-btn" data-view="favorites" type="button"><span>⭐</span><em>收藏</em></button>
+    </nav>
+  </div>
+
+  <dialog id="detailDialog" class="detail-dialog">
+    <div class="detail-page">
+      <div class="detail-top glass">
+        <button id="detailBack" class="circle-btn" type="button" aria-label="返回">←</button>
+        <div class="detail-actions">
+          <button id="detailFav" class="pill-btn" type="button">收藏</button>
+          <button id="detailSourceBtn" class="pill-btn hidden" type="button">来源</button>
+        </div>
+      </div>
+      <div class="detail-body">
+        <img id="detailImage" class="detail-image" alt="">
+        <section class="detail-card glass">
+          <div class="detail-name-row">
+            <div>
+              <div id="detailCategory" class="detail-category"></div>
+              <h2 id="detailName"></h2>
+            </div>
+            <span id="detailTag" class="small-tag hidden">网络核对</span>
+          </div>
+          <div class="detail-meta">
+            <div class="meta-line"><span>图片来源</span><strong id="detailSourceText"></strong></div>
+            <div class="meta-line hidden" id="detailNoteWrap"><span>备注</span><strong id="detailNote"></strong></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
